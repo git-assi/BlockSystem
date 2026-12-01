@@ -27,7 +27,7 @@ namespace CanvasTest
             Refresh();
         }
 
-        private void _trainCollection_TrainAdded(object? sender, TrainAddedEventArgs e)
+        private void _trainCollection_TrainAdded(object? sender, TrainChangedEventArgs e)
         {
 
         }
@@ -67,9 +67,8 @@ namespace CanvasTest
         private void TestButton_Click(object sender, RoutedEventArgs e)
         {
             InsertTrainFromSchattenBahnhof();
-
-            var newTrains = _trainCollection.NewTrains();
-            foreach (var train in newTrains)
+            
+            foreach (var train in _trainCollection.NewTrains())
             {
                 train.FindRichtung();
             }
@@ -77,7 +76,11 @@ namespace CanvasTest
             foreach (var train in _trainCollection.ArrviedTrains())
             {
                 Debug.WriteLine($"Angekommen{train.Name}");
-                train.SetDestinationReached();
+                if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP)
+                {
+                    _trainCollection.Remove(train);
+                }
+                
             }
 
             foreach (var trainViewModel in _trainCollection.RollingTrains())
@@ -140,9 +143,13 @@ namespace CanvasTest
 
         private void TickButton_Click(object sender, RoutedEventArgs e)
         {
-            var streckenplanStart = ErstelleStreckenplan(false,
+            /*var streckenplanStart = ErstelleStreckenplan(false,
                                                             ExampleStreckenFactory.OstBahnhof,
                                                             ExampleStreckenFactory.WestBahnhof,                                                            
+                                                            ExampleStreckenFactory.OstBahnhof
+                                                        );*/
+
+            var streckenplanStart = ErstelleStreckenplan(false,
                                                             ExampleStreckenFactory.OstBahnhof
                                                         );
 

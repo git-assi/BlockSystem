@@ -7,7 +7,7 @@ namespace BlockSystemLib.Model
         public const int UNBEKANNT = 0;
         public const int VORWÄRTS = 1;
         public const int RÜCKWÄRTS = 2;
-        public const int STOP = 3;
+        public const int STOP = 3;        
     }    
 
     public class BewegungsRichtung

@@ -24,7 +24,7 @@ namespace BlockSystemUI
             _trainCollection.TrainAdded += _trainCollection_TrainAdded;
         }
 
-        private void _trainCollection_TrainAdded(object? sender, TrainAddedEventArgs e)
+        private void _trainCollection_TrainAdded(object? sender, TrainChangedEventArgs e)
         {
 
         }

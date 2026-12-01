@@ -37,7 +37,7 @@ namespace BlockSystemLib.Model
                 Name = name,                
                 StartLocation = startLocation,
                 Streckenplan = streckenplan,
-                Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.VORWÄRTS },
+                Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.VORWÄRTS }
             };
 
             var tVM = new TrainViewModel(gleis.Train);

@@ -24,8 +24,8 @@ namespace BlockSystemLib.Model.Train
         public Haltestelle NächsterHalt
         {
             get
-            {                
-                return _train.Streckenplan.Ziel;                
+            {
+                return _train.Streckenplan.Ziel;
             }
         }
 
@@ -40,18 +40,22 @@ namespace BlockSystemLib.Model.Train
             _train.Streckenplan.NächsterAbschnitt = neueHaltestelle;
         }
 
-        public void SetDestinationReached()
-        {            
+        public int SetDestinationReached()
+        {
             if (_train.Streckenplan.NächsterAbschnitt == null)
             {
                 _train.Richtung.RichtungTyp = BewegungsRichtungTyp.STOP;
             }
             else
             {
+
                 //neu Orientieren
                 _train.Richtung.RichtungTyp = BewegungsRichtungTyp.UNBEKANNT;
                 _train.Streckenplan = _train.Streckenplan.NächsterAbschnitt;
+
             }
+
+            return _train.Richtung.RichtungTyp;
         }
 
         public void FindRichtung()
@@ -93,7 +97,7 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
-        
+
     }
 
 }

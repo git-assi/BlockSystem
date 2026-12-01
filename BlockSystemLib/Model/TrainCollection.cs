@@ -1,6 +1,8 @@
 ﻿
 
 
+using BlockSystemLib.Model.Train;
+
 namespace BlockSystemLib.Model
 {
     public class TrainCollection
@@ -8,7 +10,8 @@ namespace BlockSystemLib.Model
         private List<Train.TrainViewModel> _allTrains = new();
 
         // Event deklarieren
-        public event EventHandler<TrainAddedEventArgs>? TrainAdded;
+        public event EventHandler<TrainChangedEventArgs>? TrainAdded;
+        public event EventHandler<TrainChangedEventArgs>? TrainRemoved;      
 
         public void Add(Train.TrainViewModel train)
         {
@@ -49,16 +52,28 @@ namespace BlockSystemLib.Model
         // Methode zum Auslösen des Events
         protected virtual void OnTrainAdded(Train.TrainViewModel train)
         {
-            TrainAdded?.Invoke(this, new TrainAddedEventArgs(train));
+            TrainAdded?.Invoke(this, new TrainChangedEventArgs(train));
+        }
+
+        protected virtual void OnTrainRemoved(Train.TrainViewModel train)
+        {
+            TrainRemoved?.Invoke(this, new TrainChangedEventArgs(train));
+        }
+
+        public void Remove(TrainViewModel train)
+        {
+            train.CurrentBlockSegment.Train = null;
+            _allTrains.Remove(train);
+            OnTrainRemoved(train);
         }
     }
 
     // EventArgs-Klasse für zusätzliche Informationen
-    public class TrainAddedEventArgs : EventArgs
+    public class TrainChangedEventArgs : EventArgs
     {
         public Train.TrainViewModel Train { get; }
 
-        public TrainAddedEventArgs(Train.TrainViewModel train)
+        public TrainChangedEventArgs(Train.TrainViewModel train)
         {
             Train = train;
         }
