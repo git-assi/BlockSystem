@@ -37,6 +37,8 @@ namespace CanvasTest
 
             start.Train = new BlockSystemLib.Model.Train.Train() {CurrentBlockSegment = start, Name = "RB 80", Richtung = new BlockSystemLib.Model.BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.VORWÄRTS } };
 
+            ExampleStreckenFactory.OstBahnhof.BlockSegments.First().Train = new BlockSystemLib.Model.Train.Train() { CurrentBlockSegment = start, Name = "S 07", Richtung = new BlockSystemLib.Model.BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.RÜCKWÄRTS } };
+
             Controller.BerechnePositionen(start, 0, 0, positionen);
 
             foreach (var position in positionen)
