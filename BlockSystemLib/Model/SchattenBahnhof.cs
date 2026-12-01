@@ -12,12 +12,12 @@ namespace BlockSystemLib.Model
 
         }
 
-        public Train.TrainViewModel CreateTrain(string name, Haltestelle zielLocation, Haltestelle startLocation)
+        public TrainViewModel CreateTrain(string name, Haltestelle zielLocation, Haltestelle startLocation)
         {
-            return CreateTrain(name, zielLocation, startLocation, 1);
+            return CreateTrain(name, new StreckenplanAbschnitt() { Ziel = zielLocation }, startLocation, 1);
         }
 
-        public Train.TrainViewModel CreateTrain(string name, Haltestelle zielLocation, Haltestelle startLocation, int prio)
+        public TrainViewModel CreateTrain(string name, StreckenplanAbschnitt streckenplan, Haltestelle startLocation, int prio)
         {
             BlockSegment gleis;
             if (!BlockSegments.Any(bs => bs.IstFrei))
@@ -36,13 +36,14 @@ namespace BlockSystemLib.Model
                 CurrentBlockSegment = gleis,
                 Name = name,                
                 StartLocation = startLocation,
+                Streckenplan = streckenplan,
                 Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.VORWÄRTS },
             };
 
             var tVM = new TrainViewModel(gleis.Train);
-            tVM.ZielDestination = zielLocation;
-
+            
             Debug.WriteLine($"Added {name} Startlocation: {startLocation.Name} to Schattenbahnhof {gleis.Name}");
+            
             return tVM;
         }
 

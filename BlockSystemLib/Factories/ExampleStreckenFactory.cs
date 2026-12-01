@@ -1,5 +1,7 @@
-﻿using BlockSystemLib.Model.Block;
-using BlockSystemLib.Model;
+﻿using BlockSystemLib.Model;
+using BlockSystemLib.Model.Block;
+using System.Runtime.CompilerServices;
+using System.Xml.Linq;
 
 namespace BlockSystemLib.Factories
 {
@@ -16,6 +18,26 @@ namespace BlockSystemLib.Factories
             return new BlockSegment() { Name = name };
         }
        
+        public static Haltestelle ErzeugeHaltestelleTyp1(string name, BlockSegment von, BlockSegment zu)
+        {
+            var haltestelle = new Haltestelle(name, 3);
+            haltestelle.ConnectVon(von);
+
+
+            //Zu anpassen: nicht alle verbinden sondern ein Abstellgleich haben
+            foreach (var akt in haltestelle.BlockSegments.Take(2))
+            {
+                zu.BlocksPrevious.Add(akt);
+                akt.BlocksNext.Add(zu);
+            }
+                        
+            var lastBlock = haltestelle.BlockSegments.Last();
+            lastBlock.Name = "Abstellgleis";
+                        
+
+            return haltestelle;
+        }
+
 
         public static BlockSegment CreateExampleStrecke3in1()
         {
@@ -25,14 +47,12 @@ namespace BlockSystemLib.Factories
             var block1 = CreateBlockSegment("Block1");
             WestBahnhof.ConnectZu(block1);
 
-            var weiche3 = CreateBlockSegment("Weiche3");
+            var weiche3 = CreateBlockSegment("Weiche3");            
             Connect(block1, weiche3);
 
-            Haltestelle1 = new Haltestelle(Constants.LOCATION_NAMES.HALTESTELLE_1, 2);
-            Haltestelle1.ConnectVon(weiche3);
 
             var weiche5 = new BlockSegment() { Name = "weiche5" };
-            Haltestelle1.ConnectZu(weiche5);
+            Haltestelle1 = ErzeugeHaltestelleTyp1(Constants.LOCATION_NAMES.HALTESTELLE_1, weiche3, weiche5);
             
             var block6 = new BlockSegment() { Name = "Block6" };
             Connect(weiche5, block6);

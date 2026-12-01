@@ -1,6 +1,7 @@
 ﻿using BlockSystemLib.Factories;
 using BlockSystemLib.Model;
 using BlockSystemLib.Model.Block;
+using BlockSystemLib.Model.Train;
 using CanvasTest.Controls;
 using CanvasTest.Model;
 using System.Diagnostics;
@@ -40,18 +41,15 @@ namespace CanvasTest
 
             var positionen = new List<AbschnittPosition>();
 
-            // Startabschnitt suchen:
-            // Ein Startabschnitt hat keinen Vorgänger.
-          
-
-            
+            // künstlicher Startabschnitt:
             var start = new BlockSegment() { Name = "StartBlock" };
-
             start.BlocksNext.AddRange(ExampleStreckenFactory.WestBahnhof.BlockSegments);
 
-
             Controller.BerechnePositionen(start, 0, 0, positionen);
-            positionen.Remove(positionen.First((p => p.BlockSeg == start)));
+
+            //Startabschnitt entfernen
+            positionen.Remove(positionen.First(p => p.BlockSeg == start));
+
 
             foreach (var position in positionen)
             {
@@ -104,10 +102,37 @@ namespace CanvasTest
             }
         }
 
+        private static StreckenplanAbschnitt ErstelleStreckenplan(bool kreisVerkehr, params Haltestelle[] ziele)
+        {
+            var abschnitte = ziele
+                .Select(ziel => new StreckenplanAbschnitt
+                {
+                    Ziel = ziel
+                })
+                .ToList();
+
+            for (int i = 0; i < abschnitte.Count - 1; i++)
+            {
+                abschnitte[i].NächsterAbschnitt = abschnitte[i + 1];
+            }
+
+            if (kreisVerkehr) // Kreis schließen
+            {
+                abschnitte[^1].NächsterAbschnitt = abschnitte[0];
+            }
+            return abschnitte[0];
+        }
+
         private void NetzButton_Click(object sender, RoutedEventArgs e)
         {
+            var streckenplanStart = ErstelleStreckenplan(true,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.Gueterbahnhof,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.OstBahnhof
+                                                        );
 
-            var train = _schattenBahnhof.CreateTrain("RB80", ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.OstBahnhof);
+            var train = _schattenBahnhof.CreateTrain("RB80", streckenplanStart, ExampleStreckenFactory.OstBahnhof, 2);
             _trainCollection.Add(train);
             InsertTrainFromSchattenBahnhof();
             Refresh();
@@ -115,10 +140,16 @@ namespace CanvasTest
 
         private void TickButton_Click(object sender, RoutedEventArgs e)
         {
-            var train = _schattenBahnhof.CreateTrain("S 07", ExampleStreckenFactory.OstBahnhof, ExampleStreckenFactory.WestBahnhof);
+            var streckenplanStart = ErstelleStreckenplan(false,
+                                                            ExampleStreckenFactory.OstBahnhof,
+                                                            ExampleStreckenFactory.WestBahnhof,                                                            
+                                                            ExampleStreckenFactory.OstBahnhof
+                                                        );
+
+            var train = _schattenBahnhof.CreateTrain("S 07", streckenplanStart, ExampleStreckenFactory.WestBahnhof, 1);
             _trainCollection.Add(train);
             InsertTrainFromSchattenBahnhof();
             Refresh();
-        }    
+        }
     }
 }

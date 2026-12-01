@@ -24,12 +24,8 @@ namespace BlockSystemLib.Model.Train
         public Haltestelle NächsterHalt
         {
             get
-            {
-                if (_train.Streckenplan.Count > 0)
-                {
-                    return _train.Streckenplan.First();
-                }
-                return null;
+            {                
+                return _train.Streckenplan.Ziel;                
             }
         }
 
@@ -37,18 +33,24 @@ namespace BlockSystemLib.Model.Train
 
         public bool HasStopped => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.STOP;
         public bool IsNew => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.UNBEKANNT;
-             
-        public void AddZwischenStop(Haltestelle haltestelle)
+
+        public void AddZwischenStop(StreckenplanAbschnitt neueHaltestelle)
         {
-            _train.Streckenplan.Insert(0, haltestelle);
+            neueHaltestelle.NächsterAbschnitt = _train.Streckenplan.NächsterAbschnitt;
+            _train.Streckenplan.NächsterAbschnitt = neueHaltestelle;
         }
 
         public void SetDestinationReached()
-        {
-            _train.Streckenplan.RemoveAt(0);
-            if (_train.Streckenplan.Count == 0)
+        {            
+            if (_train.Streckenplan.NächsterAbschnitt == null)
             {
                 _train.Richtung.RichtungTyp = BewegungsRichtungTyp.STOP;
+            }
+            else
+            {
+                //neu Orientieren
+                _train.Richtung.RichtungTyp = BewegungsRichtungTyp.UNBEKANNT;
+                _train.Streckenplan = _train.Streckenplan.NächsterAbschnitt;
             }
         }
 
@@ -66,13 +68,13 @@ namespace BlockSystemLib.Model.Train
                     if (_trainController.MoveToBlock(_train, possibleNextBlock))
                     {
                         break;
-                    }                    
+                    }
                 }
             }
         }
 
-        public BlockSegment CurrentBlockSegment 
-        { 
+        public BlockSegment CurrentBlockSegment
+        {
             get
             {
                 return _train.CurrentBlockSegment;
@@ -91,18 +93,7 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
-        public Haltestelle ZielDestination
-        {
-            get
-            {
-                return _train.Streckenplan.Last();
-            }
-            set
-            {
-                _train.Streckenplan.Clear();
-                _train.Streckenplan.Add(value);
-            }
-        }
+        
     }
 
 }

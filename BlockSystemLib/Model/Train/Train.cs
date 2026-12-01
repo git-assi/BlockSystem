@@ -10,11 +10,13 @@ namespace BlockSystemLib.Model.Train
 
         public Haltestelle? StartLocation { get; internal set; }
 
-        public List<Haltestelle> Streckenplan = new List<Haltestelle>();
+        public required StreckenplanAbschnitt Streckenplan;
 
         public BewegungsRichtung Richtung { get; set; } = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.UNBEKANNT };
 
         public required BlockSegment CurrentBlockSegment { get; set; }      
 
     }
+
+    
 }
