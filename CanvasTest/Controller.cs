@@ -29,6 +29,7 @@ namespace CanvasTest
 
             for (int i = 0; i < blockSeg.BlocksNext.Count; i++)
             {
+
                 int neueEbene = i switch
                 {
                     0 => ebene,       // Mitte
@@ -103,30 +104,20 @@ namespace CanvasTest
             // Vorgänger untersuchen
             foreach (var vorgaenger in blockSeg.BlocksPrevious)
             {
-                var vorgaengerPosition = positionen.FirstOrDefault(x => x.BlockSeg == vorgaenger);
-                if (vorgaengerPosition != null)
-                {
-                    SetzeVerbindung(track, eigenePosition, vorgaengerPosition);
-                }
-                else
-                {
-                    int i = 0;
-                }
+                var vorgaengerPosition = positionen.First(x => x.BlockSeg == vorgaenger);
+
+                SetzeVerbindung(track, eigenePosition, vorgaengerPosition);
+
 
             }
 
             // Nachfolger untersuchen
             foreach (var nachfolger in blockSeg.BlocksNext)
             {
-                var nachfolgerPosition = positionen.FirstOrDefault(x => x.BlockSeg == nachfolger);
-                if (nachfolgerPosition != null)
-                {
-                    SetzeVerbindung(track, eigenePosition, nachfolgerPosition);
-                }
-                else
-                {
-                    int i = 0;
-                }
+                var nachfolgerPosition = positionen.First(x => x.BlockSeg == nachfolger);
+
+                SetzeVerbindung(track, eigenePosition, nachfolgerPosition);
+
             }
 
             return track;

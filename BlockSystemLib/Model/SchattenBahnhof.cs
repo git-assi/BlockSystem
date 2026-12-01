@@ -1,5 +1,6 @@
 ﻿
 using BlockSystemLib.Model.Block;
+using BlockSystemLib.Model.Location;
 using BlockSystemLib.Model.Train;
 using System.Diagnostics;
 
@@ -7,7 +8,7 @@ namespace BlockSystemLib.Model
 {
     public class SchattenBahnhof : Haltestelle
     {
-        public SchattenBahnhof() : base(Constants.LOCATION_NAMES.SCHATTENBAHNHOF,0)
+        public SchattenBahnhof() : base(Constants.LOCATIONS.SCHATTENBAHNHOF,0)
         {
 
         }

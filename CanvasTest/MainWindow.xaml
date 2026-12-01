@@ -30,7 +30,12 @@
                 Width="120"
                 Margin="0,0,10,0"
                 Click="NetzButton_Click"/>
-            
+
+            <Button Content="add Güterzeug"
+    Width="120"
+    Margin="0,0,10,0"
+    Click="NetzGüt_Click"/>
+
             <Button Content="Add S 07"
      Width="120"
      Margin="0,0,10,0"

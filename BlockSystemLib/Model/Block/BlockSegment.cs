@@ -38,8 +38,6 @@ namespace BlockSystemLib.Model.Block
         {
             TrainChanged?.Invoke(this, e);
         }
-
-
     }
 
 }

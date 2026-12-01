@@ -1,4 +1,5 @@
 ﻿using BlockSystemLib.Model.Block;
+using BlockSystemLib.Model.Location;
 using System.Diagnostics;
 
 namespace BlockSystemLib.Model.Train

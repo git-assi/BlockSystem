@@ -9,17 +9,21 @@
         public const string Gerade = "Gerade";
     }
 
-    
+    public class LocationName
+    {
+        public required string Bezeichnung { get; set; }
+        public required string Kurz { get; set; }
+    }
 
-    public class LOCATION_NAMES
-    {        
-        public const string HALTESTELLE_1 = "Haltestelle1";
-        public const string HALTESTELLE_2 = "Haltestelle2";
-        public const string WESTBAHNHOF = "Westbahnhof";
-        public const string OSTBAHNHOF = "Ostbahnhof";
-        public const string GUETERBAHNHOF = "Güterbahnhof";
-        public const string HAFEN = "Hafen";
-        public const string SCHATTENBAHNHOF = "SchattenBahnhof";
+    public static class LOCATIONS
+    {
+        public static LocationName HALTESTELLE_1 = new LocationName() { Bezeichnung = "Haltestelle 1", Kurz = "H1" };
+        public static LocationName HALTESTELLE_2 = new LocationName() { Bezeichnung = "Haltestelle 2", Kurz = "H2" };
+        public static LocationName WESTBAHNHOF = new LocationName() { Bezeichnung = "Westbahnhof", Kurz = "WB" };
+        public static LocationName OSTBAHNHOF = new LocationName() { Bezeichnung = "Ostbahnhof", Kurz = "OB" };
+        public static LocationName GUETERBAHNHOF = new LocationName() { Bezeichnung = "Güterbahnhof", Kurz = "GB" };
+        public static LocationName HAFEN = new LocationName() { Bezeichnung = "Hafen", Kurz = "HAF" };
+        public static LocationName SCHATTENBAHNHOF = new LocationName() { Bezeichnung = "SchattenBahnhof", Kurz = "SB" };
     }
 
 }

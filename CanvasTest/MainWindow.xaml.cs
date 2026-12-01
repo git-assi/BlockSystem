@@ -1,12 +1,14 @@
 ﻿using BlockSystemLib.Factories;
 using BlockSystemLib.Model;
 using BlockSystemLib.Model.Block;
+using BlockSystemLib.Model.Location;
 using BlockSystemLib.Model.Train;
 using CanvasTest.Controls;
 using CanvasTest.Model;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace CanvasTest
 {
@@ -66,28 +68,40 @@ namespace CanvasTest
 
         private void TestButton_Click(object sender, RoutedEventArgs e)
         {
-            InsertTrainFromSchattenBahnhof();
-            
-            foreach (var train in _trainCollection.NewTrains())
+            var timer = new DispatcherTimer
             {
-                train.FindRichtung();
-            }
+                Interval = TimeSpan.FromMilliseconds(500)
+            };
 
-            foreach (var train in _trainCollection.ArrviedTrains())
+            timer.Tick += (sender, e) =>
             {
-                Debug.WriteLine($"Angekommen{train.Name}");
-                if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP)
+                InsertTrainFromSchattenBahnhof();
+
+                foreach (var train in _trainCollection.NewTrains())
                 {
-                    _trainCollection.Remove(train);
+                    train.FindRichtung();
                 }
-                
-            }
 
-            foreach (var trainViewModel in _trainCollection.RollingTrains())
-            {
-                trainViewModel.Move();
-            }
-            Refresh();
+                foreach (var train in _trainCollection.ArrviedTrains())
+                {
+                    Debug.WriteLine($"Angekommen{train.Name}");
+                    if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP)
+                    {
+                        _trainCollection.Remove(train);
+                    }
+
+                }
+
+                foreach (var trainViewModel in _trainCollection.RollingTrains())
+                {
+                    trainViewModel.Move();
+                }
+                Refresh();
+            };
+
+            timer.Start();
+
+            
         }
 
         private void InsertTrainFromSchattenBahnhof()
@@ -154,6 +168,19 @@ namespace CanvasTest
                                                         );
 
             var train = _schattenBahnhof.CreateTrain("S 07", streckenplanStart, ExampleStreckenFactory.WestBahnhof, 1);
+            _trainCollection.Add(train);
+            InsertTrainFromSchattenBahnhof();
+            Refresh();
+        }
+
+        private void NetzGüt_Click(object sender, RoutedEventArgs e)
+        {
+            var streckenplanStart = ErstelleStreckenplan(false,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.Gueterbahnhof                                                           
+                                                        );
+
+            var train = _schattenBahnhof.CreateTrain("Güterzeug", streckenplanStart, ExampleStreckenFactory.OstBahnhof, 5);
             _trainCollection.Add(train);
             InsertTrainFromSchattenBahnhof();
             Refresh();
