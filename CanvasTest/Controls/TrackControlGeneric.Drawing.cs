@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
+﻿using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
@@ -164,11 +162,61 @@ namespace CanvasTest.Controls
             if (NW)
                 AddLine(centerX, centerY, 0, 0);
 
-
-            // Abschlussmarkierung
             if (IstEndstueck)
             {
                 DrawEndMarker();
+            }
+
+            // Ganz zum Schluss zeichnen,
+            // damit das Icon über den Gleislinien liegt.
+            if (IstBelegt)
+            {
+                DrawTrain();
+            }
+        }
+
+        private void DrawTrain()
+        {
+            // Zug-Icon
+            var train = new TextBlock
+            {
+                Text = "🚂",
+                FontSize = 28,
+                Foreground = Brushes.Black,
+                RenderTransformOrigin = new Point(0.5, 0.5)
+            };
+
+            if (ZugFaehrtRueckwaerts)
+            {
+                train.RenderTransform = new ScaleTransform(-1, 1);
+            }
+
+            Canvas.SetLeft(train, 35);
+            Canvas.SetTop(train, 25);
+
+            Panel.SetZIndex(train, 100);
+            TrackCanvas.Children.Add(train);
+
+
+            // Zugname
+            if (!string.IsNullOrWhiteSpace(ZugName))
+            {
+                var name = new TextBlock
+                {
+                    Text = ZugName,
+                    FontSize = 11,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = Brushes.Black,
+                    Background = Brushes.Gray,
+                    TextAlignment = TextAlignment.Center,
+                    Width = 50
+                };
+
+                Canvas.SetLeft(name, 25);
+                Canvas.SetTop(name, 65);
+
+                Panel.SetZIndex(name, 101);
+                TrackCanvas.Children.Add(name);
             }
         }
 

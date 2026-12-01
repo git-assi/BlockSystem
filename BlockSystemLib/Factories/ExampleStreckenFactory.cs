@@ -38,7 +38,7 @@ namespace BlockSystemLib.Factories
         }
 
 
-        private static BlockSegment GetG(string name)
+        private static BlockSegment CreateBlockSegment(string name)
         {
             return new BlockSegment() { Name = name };
         }
@@ -49,21 +49,21 @@ namespace BlockSystemLib.Factories
         {
 
 
-            var wbG3 = GetG("wb_Gleis1");
+            var wbG3 = CreateBlockSegment("wb_Gleis1");
             WestBahnhof = new Location(Constants.LOCATION_NAMES.WESTBAHNHOF)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("wb_Gleis3"), GetG("wb_Gleis2"), wbG3 }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("wb_Gleis3"), CreateBlockSegment("wb_Gleis2"), wbG3 }
             };
 
-            var strecke1 = GetG("Strecke1");
+            var strecke1 = CreateBlockSegment("Strecke1");
             Connect(WestBahnhof, strecke1);
             
-            var weiche3 = GetG("weiche3");
+            var weiche3 = CreateBlockSegment("weiche3");
             Connect(strecke1, weiche3);
             
             Haltestelle = new Location(Constants.LOCATION_NAMES.HALTESTELLE)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("ht_Gleis1"), GetG("ht_Gleis2") }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("ht_Gleis1"), CreateBlockSegment("ht_Gleis2") }
             };
             Connect(weiche3, Haltestelle);            
 
@@ -77,17 +77,17 @@ namespace BlockSystemLib.Factories
             
             var Haltestelle2 = new Location(Constants.LOCATION_NAMES.HALTESTELLE_2)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("ht2_Gleis1"), GetG("ht2_Gleis2"), }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("ht2_Gleis1"), CreateBlockSegment("ht2_Gleis2"), }
             };
             Connect(gerade6, Haltestelle2);
 
             var gleisVorfeld = new BlockSegment() { Name = "gleisVorfeld" };
             Connect(Haltestelle2, gleisVorfeld);            
 
-            var obGl3 = GetG("ob_Gleis3");
+            var obGl3 = CreateBlockSegment("ob_Gleis3");
             OstBahnhof = new Location(Constants.LOCATION_NAMES.OSTBAHNHOF)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("ob_Gleis1"), GetG("ob_Gleis2"), obGl3 }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("ob_Gleis1"), CreateBlockSegment("ob_Gleis2"), obGl3 }
             };
             Connect(gleisVorfeld, OstBahnhof);
 
@@ -103,7 +103,7 @@ namespace BlockSystemLib.Factories
 
             Gueterbahnhof = new Location(Constants.LOCATION_NAMES.OSTBAHNHOF)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("gb_Gleis1"), GetG("gb_Gleis2"), GetG("gb_Gleis3") }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("gb_Gleis1"), CreateBlockSegment("gb_Gleis2"), CreateBlockSegment("gb_Gleis3") }
             };
 
             Connect(gleisVorfeld, Gueterbahnhof);
@@ -115,21 +115,21 @@ namespace BlockSystemLib.Factories
         {
 
 
-            var wbG3 = GetG("wb_Gleis1");
+            var wbG3 = CreateBlockSegment("wb_Gleis1");
             WestBahnhof = new Location(Constants.LOCATION_NAMES.WESTBAHNHOF)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("wb_Gleis3"), GetG("wb_Gleis2"), wbG3 }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("wb_Gleis3"), CreateBlockSegment("wb_Gleis2"), wbG3 }
             };
 
-            var strecke1 = GetG("Strecke1");
+            var strecke1 = CreateBlockSegment("Strecke1");
             Connect(WestBahnhof, strecke1);
 
-            var weiche3 = GetG("weiche3");
+            var weiche3 = CreateBlockSegment("weiche3");
             Connect(strecke1, weiche3);
 
             Haltestelle = new Location(Constants.LOCATION_NAMES.HALTESTELLE)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("ht_Gleis1"), GetG("ht_Gleis2") }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("ht_Gleis1"), CreateBlockSegment("ht_Gleis2") }
             };
             Connect(weiche3, Haltestelle);
 
@@ -138,10 +138,10 @@ namespace BlockSystemLib.Factories
             var gleisVorfeld = new BlockSegment() { Name = "gleisVorfeld" };
             Connect(Haltestelle, gleisVorfeld);
 
-            var obGl3 = GetG("ob_Gleis3");
+            var obGl3 = CreateBlockSegment("ob_Gleis3");
             OstBahnhof = new Location(Constants.LOCATION_NAMES.OSTBAHNHOF)
             {
-                BlockSegments = new List<BlockSegment>() { GetG("ob_Gleis1"), GetG("ob_Gleis2"), obGl3 }
+                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("ob_Gleis1"), CreateBlockSegment("ob_Gleis2"), obGl3 }
             };
             Connect(gleisVorfeld, OstBahnhof);
 

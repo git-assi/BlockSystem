@@ -20,6 +20,31 @@ namespace CanvasTest.Controls
             set => SetValue(NameProperty, value);
         }
 
+        public static readonly DependencyProperty ZugFaehrtRueckwaertsProperty =
+    DependencyProperty.Register(
+        nameof(ZugFaehrtRueckwaerts),
+        typeof(bool),
+        typeof(TrackControlGeneric),
+        new PropertyMetadata(false, OnTrackChanged));
+
+        public bool ZugFaehrtRueckwaerts
+        {
+            get => (bool)GetValue(ZugFaehrtRueckwaertsProperty);
+            set => SetValue(ZugFaehrtRueckwaertsProperty, value);
+        }
+
+        public static readonly DependencyProperty ZugNameProperty =
+    DependencyProperty.Register(
+        nameof(ZugName),
+        typeof(string),
+        typeof(TrackControlGeneric),
+        new PropertyMetadata(null, OnTrackChanged));
+
+        public string? ZugName
+        {
+            get => (string?)GetValue(ZugNameProperty);
+            set => SetValue(ZugNameProperty, value);
+        }
 
         public static readonly DependencyProperty IstBelegtProperty =
       DependencyProperty.Register(

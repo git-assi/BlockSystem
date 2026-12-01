@@ -20,30 +20,7 @@
                    FontSize="12"
                    FontWeight="Bold"
                    Foreground="White"/>
-
-        <TextBlock Text="🚂"
-           FontSize="30"
-           HorizontalAlignment="Center"
-           VerticalAlignment="Center"
-           Panel.ZIndex="10">
-
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-
-                    <Setter Property="Visibility" Value="Collapsed"/>
-
-                    <Style.Triggers>
-
-                        <DataTrigger Binding="{Binding IstBelegt, ElementName=Root}" Value="True">
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-
-                    </Style.Triggers>
-
-                </Style>
-            </TextBlock.Style>
-
-        </TextBlock>
+        
     </Grid>
 
 </UserControl>
