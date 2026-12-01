@@ -22,50 +22,40 @@ namespace BlockSystemLib.Factories
 
             WestBahnhof = new Haltestelle(Constants.LOCATION_NAMES.WESTBAHNHOF, 3);
 
-            var strecke1 = CreateBlockSegment("Strecke1");
-            WestBahnhof.ConnectZu(strecke1);
+            var block1 = CreateBlockSegment("Block1");
+            WestBahnhof.ConnectZu(block1);
 
-            var weiche3 = CreateBlockSegment("weiche3");
-            Connect(strecke1, weiche3);
+            var weiche3 = CreateBlockSegment("Weiche3");
+            Connect(block1, weiche3);
 
             Haltestelle1 = new Haltestelle(Constants.LOCATION_NAMES.HALTESTELLE_1, 2);
-
             Haltestelle1.ConnectVon(weiche3);
 
             var weiche5 = new BlockSegment() { Name = "weiche5" };
             Haltestelle1.ConnectZu(weiche5);
-
-            //weiche5.Train = new Model.Train.Train() { CurrentBlockSegment = weiche5, Name = "Blocker", Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.STOP } };
-
-            var gerade6 = new BlockSegment() { Name = "gerade6" };
-            Connect(weiche5, gerade6);
+            
+            var block6 = new BlockSegment() { Name = "Block6" };
+            Connect(weiche5, block6);
 
             var Haltestelle2 = new Haltestelle(Constants.LOCATION_NAMES.HALTESTELLE_2, 2);
-            Haltestelle2.ConnectVon(gerade6);
+            Haltestelle2.ConnectVon(block6);
 
-            var strecke2 = CreateBlockSegment("Strecke2");
-            Haltestelle2.ConnectZu(strecke2);
+            var block2 = CreateBlockSegment("Block2");
+            Haltestelle2.ConnectZu(block2);
 
-            var Strecke3 = new Strecke("Strecke3", 3) { };
+            var Strecke3 = new Strecke("Strecke3", 3);
+            Strecke3.ConnectVon(block2);
 
-            Strecke3.ConnectVon(strecke2);
-
-            var gleisVorfeld = new BlockSegment() { Name = "gleisVorfeld OB" };
+            var gleisVorfeld = new BlockSegment() { Name = "GleisVorfeld OB" };
             Strecke3.ConnectZu(gleisVorfeld);
 
-            var obGl3 = CreateBlockSegment("ob_Gleis3");
             OstBahnhof = new Haltestelle(Constants.LOCATION_NAMES.OSTBAHNHOF, 3);
-
             OstBahnhof.ConnectVon(gleisVorfeld);
 
-            var gleisVorfeldGB = new BlockSegment() { Name = "gleisVorfeld GB" };
-            Connect(strecke2, gleisVorfeldGB);
+            var gleisVorfeldGB = new BlockSegment() { Name = "GleisVorfeld GB" };
+            Connect(block2, gleisVorfeldGB);
 
-            Gueterbahnhof = new Haltestelle(Constants.LOCATION_NAMES.OSTBAHNHOF, 2)
-            {
-                BlockSegments = new List<BlockSegment>() { CreateBlockSegment("gb_Gleis1"), CreateBlockSegment("gb_Gleis2") }
-            };
-
+            Gueterbahnhof = new Haltestelle(Constants.LOCATION_NAMES.OSTBAHNHOF, 2);
             Gueterbahnhof.ConnectVon(gleisVorfeldGB);
 
             return WestBahnhof.BlockSegments[0];

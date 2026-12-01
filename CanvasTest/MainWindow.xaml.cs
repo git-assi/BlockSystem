@@ -42,12 +42,16 @@ namespace CanvasTest
 
             // Startabschnitt suchen:
             // Ein Startabschnitt hat keinen Vorgänger.
-            var start = ExampleStreckenFactory.WestBahnhof.BlockSegments.First();
+          
 
-            if (start == null)
-                return;
-        
+            
+            var start = new BlockSegment() { Name = "StartBlock" };
+
+            start.BlocksNext.AddRange(ExampleStreckenFactory.WestBahnhof.BlockSegments);
+
+
             Controller.BerechnePositionen(start, 0, 0, positionen);
+            positionen.Remove(positionen.First((p => p.BlockSeg == start)));
 
             foreach (var position in positionen)
             {

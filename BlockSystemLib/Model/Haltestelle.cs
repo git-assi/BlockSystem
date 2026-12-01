@@ -10,7 +10,7 @@ namespace BlockSystemLib.Model
 
             for (int i = 0; i < length; i++)
             {
-                var newBlock = new BlockSegment() { Name = $"{nameStrecke}.{i++.ToString()}" };
+                var newBlock = new BlockSegment() { Name = $"{nameStrecke}.{i+1.ToString()}" };
                 if (base.BlockSegments.Any())
                 {
                     var oldBlock = BlockSegments.Last();
@@ -53,7 +53,7 @@ namespace BlockSystemLib.Model
         {
             for (int i = 0; i < width; i++)
             {
-                BlockSegments.Add(new BlockSegment() { Name = $"{nameHaltestelle}.{i++.ToString()}" });                
+                BlockSegments.Add(new BlockSegment() { Name = $"{nameHaltestelle}.{i+1.ToString()}" });                
             }
         }
 
@@ -68,10 +68,10 @@ namespace BlockSystemLib.Model
 
         public void ConnectVon(BlockSegment von)
         {
-            von.BlocksPrevious.AddRange(this.BlockSegments);
+            von.BlocksNext.AddRange(this.BlockSegments);
             foreach (BlockSegment v in this.BlockSegments)
             {
-                v.BlocksNext.Add(von);
+                v.BlocksPrevious.Add(von);
             }
         }
 
