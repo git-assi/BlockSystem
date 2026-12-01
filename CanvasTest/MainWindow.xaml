@@ -21,20 +21,21 @@
                 Orientation="Horizontal"
                 Margin="10">
 
-            <Button Content="Draw"
+            <Button Content="Tick"
                 Width="100"
                 Margin="0,0,10,0"
                 Click="TestButton_Click"/>
 
-            <Button Content="Netz erzeugen"
+            <Button Content="add RB80"
                 Width="120"
                 Margin="0,0,10,0"
                 Click="NetzButton_Click"/>
             
-            <Button Content="Tick"
+            <Button Content="Add S 07"
      Width="120"
      Margin="0,0,10,0"
      Click="TickButton_Click"/>
+
 
         </StackPanel>
 

@@ -3,6 +3,7 @@ using BlockSystemLib.Model;
 using BlockSystemLib.Model.Block;
 using CanvasTest.Controls;
 using CanvasTest.Model;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -10,16 +11,27 @@ namespace CanvasTest
 {
     public partial class MainWindow : Window
     {
-        
+
+        private TrainCollection _trainCollection;
+        private SchattenBahnhof _schattenBahnhof = new();
 
         public MainWindow()
         {
-            InitializeComponent();            
+            InitializeComponent();
+            _trainCollection = new();
+            _trainCollection.TrainAdded += _trainCollection_TrainAdded;
+
+            ExampleStreckenFactory.CreateExampleStrecke3auf1();
+
+            Refresh();
         }
 
-        
+        private void _trainCollection_TrainAdded(object? sender, TrainAddedEventArgs e)
+        {
 
-        
+        }
+
+
 
 
         private void Refresh()
@@ -34,11 +46,7 @@ namespace CanvasTest
 
             if (start == null)
                 return;
-
-            start.Train = new BlockSystemLib.Model.Train.Train() {CurrentBlockSegment = start, Name = "RB 80", Richtung = new BlockSystemLib.Model.BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.VORWÄRTS } };
-
-            ExampleStreckenFactory.OstBahnhof.BlockSegments.First().Train = new BlockSystemLib.Model.Train.Train() { CurrentBlockSegment = start, Name = "S 07", Richtung = new BlockSystemLib.Model.BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.RÜCKWÄRTS } };
-
+        
             Controller.BerechnePositionen(start, 0, 0, positionen);
 
             foreach (var position in positionen)
@@ -56,23 +64,57 @@ namespace CanvasTest
 
         private void TestButton_Click(object sender, RoutedEventArgs e)
         {
-            ExampleStreckenFactory.CreateExampleStrecke3auf1();
+            InsertTrainFromSchattenBahnhof();
+
+            var newTrains = _trainCollection.NewTrains();
+            foreach (var train in newTrains)
+            {
+                train.FindRichtung();
+            }
+
+            foreach (var train in _trainCollection.ArrviedTrains())
+            {
+                Debug.WriteLine($"Angekommen{train.Name}");
+                train.SetDestinationReached();
+            }
+
+            foreach (var trainViewModel in _trainCollection.RollingTrains())
+            {
+                trainViewModel.Move();
+            }
             Refresh();
         }
 
-
+        private void InsertTrainFromSchattenBahnhof()
+        {
+            foreach (var train in _schattenBahnhof.Trains())
+            {
+                if (train.StartLocation.BlockSegments.Any(s => s.IstFrei))
+                {
+                    _schattenBahnhof.ExitSchattenBahnhof(train, train.StartLocation.BlockSegments.First(s => s.IstFrei));
+                }
+                else
+                {
+                    Debug.WriteLine($"{train.Name} {train.Prio} verbleibt im SB");
+                }
+            }
+        }
 
         private void NetzButton_Click(object sender, RoutedEventArgs e)
         {
 
-            
-            
-
+            var train = _schattenBahnhof.CreateTrain("RB80", ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.OstBahnhof);
+            _trainCollection.Add(train);
+            InsertTrainFromSchattenBahnhof();
+            Refresh();
         }
 
         private void TickButton_Click(object sender, RoutedEventArgs e)
         {
-
-        }
+            var train = _schattenBahnhof.CreateTrain("S 07", ExampleStreckenFactory.OstBahnhof, ExampleStreckenFactory.WestBahnhof);
+            _trainCollection.Add(train);
+            InsertTrainFromSchattenBahnhof();
+            Refresh();
+        }    
     }
 }
