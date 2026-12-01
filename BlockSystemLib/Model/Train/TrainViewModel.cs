@@ -21,7 +21,7 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
-        public Location NächsterHalt
+        public Haltestelle NächsterHalt
         {
             get
             {
@@ -38,7 +38,7 @@ namespace BlockSystemLib.Model.Train
         public bool HasStopped => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.STOP;
         public bool IsNew => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.UNBEKANNT;
              
-        public void AddZwischenStop(Location haltestelle)
+        public void AddZwischenStop(Haltestelle haltestelle)
         {
             _train.Streckenplan.Insert(0, haltestelle);
         }
@@ -91,7 +91,7 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
-        public Location ZielDestination
+        public Haltestelle ZielDestination
         {
             get
             {

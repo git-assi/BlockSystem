@@ -21,7 +21,7 @@ namespace CanvasTest
             _trainCollection = new();
             _trainCollection.TrainAdded += _trainCollection_TrainAdded;
 
-            ExampleStreckenFactory.CreateExampleStrecke3auf1();
+            ExampleStreckenFactory.CreateExampleStrecke3in1();
 
             Refresh();
         }

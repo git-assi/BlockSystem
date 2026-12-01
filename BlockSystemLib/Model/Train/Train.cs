@@ -8,9 +8,9 @@ namespace BlockSystemLib.Model.Train
 
         public int Prio { get; set; } = 0;
 
-        public Location? StartLocation { get; internal set; }
+        public Haltestelle? StartLocation { get; internal set; }
 
-        public List<Location> Streckenplan = new List<Location>();
+        public List<Haltestelle> Streckenplan = new List<Haltestelle>();
 
         public BewegungsRichtung Richtung { get; set; } = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.UNBEKANNT };
 

@@ -5,19 +5,19 @@ using System.Diagnostics;
 
 namespace BlockSystemLib.Model
 {
-    public class SchattenBahnhof : Location
+    public class SchattenBahnhof : Haltestelle
     {
-        public SchattenBahnhof() : base(Constants.LOCATION_NAMES.SCHATTENBAHNHOF)
+        public SchattenBahnhof() : base(Constants.LOCATION_NAMES.SCHATTENBAHNHOF,0)
         {
 
         }
 
-        public Train.TrainViewModel CreateTrain(string name, Location zielLocation, Location startLocation)
+        public Train.TrainViewModel CreateTrain(string name, Haltestelle zielLocation, Haltestelle startLocation)
         {
             return CreateTrain(name, zielLocation, startLocation, 1);
         }
 
-        public Train.TrainViewModel CreateTrain(string name, Location zielLocation, Location startLocation, int prio)
+        public Train.TrainViewModel CreateTrain(string name, Haltestelle zielLocation, Haltestelle startLocation, int prio)
         {
             BlockSegment gleis;
             if (!BlockSegments.Any(bs => bs.IstFrei))

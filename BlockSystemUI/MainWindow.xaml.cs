@@ -142,7 +142,7 @@ namespace BlockSystemUI
         private void Button_BG(object sender, RoutedEventArgs e)
         {
             var train = _schattenBahnhof.CreateTrain("V100", ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof);
-            train.AddZwischenStop(ExampleStreckenFactory.Haltestelle);
+            train.AddZwischenStop(ExampleStreckenFactory.Haltestelle1);
             _trainCollection.Add(train);
         }
 
@@ -157,13 +157,13 @@ namespace BlockSystemUI
             {
                 case "1":
                     train = _schattenBahnhof.CreateTrain("ICE MH", ExampleStreckenFactory.OstBahnhof, ExampleStreckenFactory.WestBahnhof);
-                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle);
+                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle1);
                     _trainCollection.Add(train);
                     break;
 
                 case "2":
                     train = _schattenBahnhof.CreateTrain("ICE GB", ExampleStreckenFactory.Gueterbahnhof, ExampleStreckenFactory.WestBahnhof);
-                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle);
+                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle1);
                     _trainCollection.Add(train);
 
                     /*train = _schattenBahnhof.CreateTrain("ICE GB_2", ExampleStreckenFactory.Gueterbahnhof, ExampleStreckenFactory.WestBahnhof, 2);
@@ -175,7 +175,7 @@ namespace BlockSystemUI
                     train = _schattenBahnhof.CreateTrain("ICE OH", ExampleStreckenFactory.OstBahnhof, ExampleStreckenFactory.WestBahnhof);
                     _trainCollection.Add(train);
                     train = _schattenBahnhof.CreateTrain("ICE GB_2", ExampleStreckenFactory.Gueterbahnhof, ExampleStreckenFactory.WestBahnhof, 2);
-                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle);
+                    train.AddZwischenStop(ExampleStreckenFactory.Haltestelle1);
                     _trainCollection.Add(train);
                     break;
 

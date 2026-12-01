@@ -24,8 +24,7 @@ namespace CanvasTest
 
             if (blockSeg.BlocksNext.Count > 3)
             {
-                throw new InvalidOperationException(
-                    $"Abschnitt {blockSeg.Name} hat mehr als drei Nachfolger.");
+                throw new InvalidOperationException($"Abschnitt {blockSeg.Name} hat mehr als drei Nachfolger.");
             }
 
             for (int i = 0; i < blockSeg.BlocksNext.Count; i++)

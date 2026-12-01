@@ -18,7 +18,7 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
-        public bool FindWay(Location destination, BlockSegment aktuellerBlock, int richtungTyp)
+        public bool FindWay(Haltestelle destination, BlockSegment aktuellerBlock, int richtungTyp)
         {
 
             if (destination.BlockSegments.Contains(aktuellerBlock))
@@ -39,7 +39,7 @@ namespace BlockSystemLib.Model.Train
             return false;
         }
 
-        public int FindRichtung(Location destination, BlockSegment aktuellerBlock)
+        public int FindRichtung(Haltestelle destination, BlockSegment aktuellerBlock)
         {
             BewegungsRichtung result = new() { RichtungTyp = BewegungsRichtungTyp.UNBEKANNT };
             
@@ -57,7 +57,7 @@ namespace BlockSystemLib.Model.Train
             return result.RichtungTyp;
         }
 
-        public bool FindRichtung(Location destination, BlockSegment aktuellerBlock, int richtung)
+        public bool FindRichtung(Haltestelle destination, BlockSegment aktuellerBlock, int richtung)
         {
             if (destination.BlockSegments.Contains(aktuellerBlock))
             {
