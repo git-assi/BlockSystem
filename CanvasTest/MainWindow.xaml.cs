@@ -104,8 +104,8 @@ namespace CanvasTest
             var track = new TrackControlGeneric
             {
                 Name = blockSeg.Name,
-                IstStoerung = blockSeg.Train != null,
-                IstBelegt = !blockSeg.IstFrei,
+                IstStoerung = false,
+                IstBelegt = !blockSeg.IstFrei,                
                 IstEndstueck = blockSeg.BlocksNext.Count == 0 || blockSeg.BlocksPrevious.Count == 0,
             };
 
@@ -115,26 +115,29 @@ namespace CanvasTest
             foreach (var vorgaenger in blockSeg.BlocksPrevious)
             {
                 var vorgaengerPosition = positionen.FirstOrDefault(x => x.BlockSeg == vorgaenger);
-                if (vorgaengerPosition == null)
+                if (vorgaengerPosition != null)
+                {
+                    SetzeVerbindung(track, eigenePosition, vorgaengerPosition);
+                }
+                else
                 {
                     int i = 0;
                 }
-                SetzeVerbindung(track,eigenePosition,vorgaengerPosition);
+
             }
 
             // Nachfolger untersuchen
             foreach (var nachfolger in blockSeg.BlocksNext)
             {
                 var nachfolgerPosition = positionen.FirstOrDefault(x => x.BlockSeg == nachfolger);
-                if (nachfolgerPosition == null)
+                if (nachfolgerPosition != null)
+                {
+                    SetzeVerbindung(track, eigenePosition, nachfolgerPosition);
+                }
+                else
                 {
                     int i = 0;
                 }
-
-                SetzeVerbindung(
-                    track,
-                    eigenePosition,
-                    nachfolgerPosition);
             }
 
             return track;
@@ -153,6 +156,8 @@ namespace CanvasTest
 
             if (start == null)
                 return;
+
+            start.Train = new BlockSystemLib.Model.Train.Train() {CurrentBlockSegment = start, Name = "Test" };
 
             BerechnePositionen(start, 0, 0, positionen);
 

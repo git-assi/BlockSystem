@@ -70,7 +70,7 @@ namespace BlockSystemLib.Factories
             weiche5 = new BlockSegment() { Name = "weiche5" };
             Connect(Haltestelle, weiche5);
 
-            //weiche5.Train = new Model.Train.Train() { CurrentBlockSegment = weiche5, Name = "Blocker", Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.STOP } };
+            weiche5.Train = new Model.Train.Train() { CurrentBlockSegment = weiche5, Name = "Blocker", Richtung = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.STOP } };
             
             var gerade6 = new BlockSegment() { Name = "gerade6" };
             Connect(weiche5, gerade6);
