@@ -1,0 +1,22 @@
+<div class="track-tile" title="@Tile.Name" style="left:@(50 + Tile.Column * 100)px;top:@(100 + (Tile.Row - MinRow) * 100)px">
+    <svg viewBox="0 0 100 100" aria-label="@Tile.Name">
+        @foreach (var point in Tile.Connections)
+        {
+            <line x1="50" y1="50" x2="@point.X" y2="@point.Y" stroke="@(Tile.IsOccupied ? "#ffad33" : "#d8e0e6")" stroke-width="6" stroke-linecap="round" />
+        }
+        @if (Tile.IsEnd)
+        {
+            <line x1="50" y1="40" x2="50" y2="60" stroke="@(Tile.IsOccupied ? "#ffad33" : "#d8e0e6")" stroke-width="6" stroke-linecap="round" />
+        }
+    </svg>
+    <span class="block-name">@Tile.Name</span>
+    @if (Tile.IsOccupied)
+    {
+        <div class="train-icon @(Tile.FlipTrain ? "flipped" : "")" aria-label="Zug">🚂</div>
+        <span class="train-name">@Tile.TrainName</span>
+    }
+</div>
+@code {
+    [Parameter, EditorRequired] public TrackTileModel Tile { get; set; } = default!;
+    [Parameter] public int MinRow { get; set; }
+}
