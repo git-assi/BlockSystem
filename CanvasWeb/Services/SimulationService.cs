@@ -68,22 +68,21 @@ public sealed class SimulationService : IDisposable
     public void AddRb80()
     {
         Add("RB80", Plan(true, ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof,
-            ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.OstBahnhof), ExampleStreckenFactory.OstBahnhof, 2);
+            ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.OstBahnhof),  2);
     }
     public void AddFreight()
     {
-        Add("Güterzeug", Plan(false, ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof),
-            ExampleStreckenFactory.OstBahnhof, 5);
+        Add("Güterzeug", Plan(false, ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof), 5);
     }
     public void AddS07()
     {
-        Add("S 07", Plan(false, ExampleStreckenFactory.OstBahnhof), ExampleStreckenFactory.WestBahnhof, 1);
+        Add("S 07", Plan(false, ExampleStreckenFactory.OstBahnhof),  1);
     }
-    private void Add(string name, StreckenplanAbschnitt plan, Haltestelle start, int priority)
+    private void Add(string name, StreckenplanAbschnitt plan, int priority)
     {
         lock (gate)
         {
-            trains.Add(shadow.CreateTrain(name, plan, start, priority));
+            trains.Add(shadow.CreateTrain(name, plan, priority));
             InsertFromShadow();
             Refresh();
         }
