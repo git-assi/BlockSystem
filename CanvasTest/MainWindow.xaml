@@ -17,7 +17,7 @@
         </Grid.RowDefinitions>
 
         <!-- Bedienleiste -->
-        <StackPanel Grid.Row="0"
+        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
                 Orientation="Horizontal"
                 Margin="10">
 
