@@ -92,16 +92,30 @@ namespace CanvasTest
 
                 }
 
-                foreach (var trainViewModel in _trainCollection.RollingTrains())
+                foreach (var train in _trainCollection.RollingTrains().OrderByDescending(t => t.CanTMoveCounter))
                 {
-                    trainViewModel.Move();
+                    train.Move();
+
+                    if (train.IsStuck)
+                    {                        
+                        if (train.CurrentBlockSegment.Train.StartLocation.BlockSegments.Contains(train.CurrentBlockSegment))
+                        {
+                            _trainCollection.Remove(train);
+                            foreach (var atrain in _trainCollection.RollingTrains())
+                            {
+                                atrain.ResetStuck();
+                            }
+                            break;
+                        }
+                    }
                 }
+
                 Refresh();
             };
 
             timer.Start();
 
-            
+
         }
 
         private void InsertTrainFromSchattenBahnhof()
@@ -177,7 +191,7 @@ namespace CanvasTest
         {
             var streckenplanStart = ErstelleStreckenplan(false,
                                                             ExampleStreckenFactory.WestBahnhof,
-                                                            ExampleStreckenFactory.Gueterbahnhof                                                           
+                                                            ExampleStreckenFactory.Gueterbahnhof
                                                         );
 
             var train = _schattenBahnhof.CreateTrain("Güterzeug", streckenplanStart, ExampleStreckenFactory.OstBahnhof, 5);

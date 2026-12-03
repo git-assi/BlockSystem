@@ -15,7 +15,9 @@ namespace BlockSystemLib.Model.Train
 
         public BewegungsRichtung Richtung { get; set; } = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.UNBEKANNT };
 
-        public required BlockSegment CurrentBlockSegment { get; set; }        
+        public required BlockSegment CurrentBlockSegment { get; set; }
+
+       
     }
 
     

@@ -30,6 +30,8 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
+        public int CanTMoveCounter { get; private set; } = 0;
+
         public bool Arrived => NächsterHalt == null || NächsterHalt.BlockSegments.Contains(_train.CurrentBlockSegment);
 
         public bool HasStopped => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.STOP;
@@ -72,8 +74,13 @@ namespace BlockSystemLib.Model.Train
                 {
                     if (_trainController.MoveToBlock(_train, possibleNextBlock))
                     {
+                        CanTMoveCounter = 0;
                         break;
                     }
+                }
+                else
+                {
+                    CanTMoveCounter += 1;
                 }
             }
         }
@@ -98,7 +105,18 @@ namespace BlockSystemLib.Model.Train
             }
         }
 
+        public bool IsStuck
+        {
+            get
+            {
+                return CanTMoveCounter > 3;
+            }
+        }
 
-    }
+        public void ResetStuck()
+        {
+            CanTMoveCounter = 0;
+        }
+}
 
 }

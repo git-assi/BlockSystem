@@ -43,7 +43,24 @@ public sealed class SimulationService : IDisposable
             foreach (var train in trains.NewTrains().ToList()) train.FindRichtung();
             foreach (var train in trains.ArrviedTrains().ToList())
                 if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP) trains.Remove(train);
-            foreach (var train in trains.RollingTrains().ToList()) train.Move();
+            foreach (var train in trains.RollingTrains().OrderByDescending(t => t.CanTMoveCounter))
+            {
+                train.Move();
+
+                if (train.IsStuck)
+                {
+                    if (train.CurrentBlockSegment.Train.StartLocation.BlockSegments.Contains(train.CurrentBlockSegment))
+                    {
+                        trains.Remove(train);
+                        foreach (var atrain in trains.RollingTrains())
+                        {
+                            atrain.ResetStuck();
+                        }
+                        break;
+                    }
+                }
+
+            }
             Refresh();
         }
         Changed?.Invoke();
