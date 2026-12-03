@@ -1,5 +1,6 @@
 ﻿using BlockSystemLib.Model.Block;
 using BlockSystemLib.Model.Location;
+using BlockSystemLib.Model.Streckenplan;
 
 namespace BlockSystemLib.Model.Train
 {
@@ -10,15 +11,14 @@ namespace BlockSystemLib.Model.Train
         public int Prio { get; set; } = 0;
 
         public Haltestelle? StartLocation { get; internal set; }
-
+        
         public required StreckenplanAbschnitt Streckenplan;
 
         public BewegungsRichtung Richtung { get; set; } = new BewegungsRichtung() { RichtungTyp = BewegungsRichtungTyp.UNBEKANNT };
 
         public required BlockSegment CurrentBlockSegment { get; set; }
-
-       
+        
     }
 
-    
+
 }

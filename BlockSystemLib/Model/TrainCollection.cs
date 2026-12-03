@@ -12,16 +12,16 @@ namespace BlockSystemLib.Model
 
         // Event deklarieren
         public event EventHandler<TrainChangedEventArgs>? TrainAdded;
-        public event EventHandler<TrainChangedEventArgs>? TrainRemoved;      
+        public event EventHandler<TrainChangedEventArgs>? TrainRemoved;
 
         public void Add(Train.TrainViewModel train)
         {
             TrainCount++;
-            _allTrains.Add(train);            
+            _allTrains.Add(train);
             OnTrainAdded(train);
         }
 
-        public IEnumerable<Train.TrainViewModel> NewTrains()
+        private IEnumerable<Train.TrainViewModel> NewTrains()
         {
             var result = _allTrains.Where(t => !t.Arrived && t.IsNew);
             if (result.Any())
@@ -31,7 +31,7 @@ namespace BlockSystemLib.Model
             return result;
         }
 
-        public IEnumerable<Train.TrainViewModel> ArrviedTrains()
+        private IEnumerable<Train.TrainViewModel> ArrviedTrains()
         {
             var result = _allTrains.Where(t => t.Arrived && !t.HasStopped);
             if (result.Any())
@@ -41,7 +41,7 @@ namespace BlockSystemLib.Model
             return result;
         }
 
-        public IEnumerable<Train.TrainViewModel> RollingTrains()
+        private IEnumerable<Train.TrainViewModel> RollingTrains()
         {
             var result = _allTrains.Where(t => !t.Arrived && !t.HasStopped);
             if (result.Any())
@@ -67,6 +67,54 @@ namespace BlockSystemLib.Model
             train.CurrentBlockSegment.Train = null;
             _allTrains.Remove(train);
             OnTrainRemoved(train);
+        }
+
+        private static void OrientAllTrains(TrainCollection trainCollection)
+        {
+            foreach (var train in trainCollection.NewTrains())
+            {
+                train.FindRichtung();
+            }
+        }
+
+        private static void RemoveAllStoppedTrains(TrainCollection trainCollection)
+        {
+            foreach (var train in trainCollection.ArrviedTrains())
+            {
+                if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP)
+                {
+                    trainCollection.Remove(train);
+                }
+
+            }
+        }
+
+        private static void MoveAllRunningTrains(TrainCollection trainCollection)
+        {
+            foreach (var train in trainCollection.RollingTrains().OrderByDescending(t => t.CanTMoveCounter))
+            {
+                train.Move();
+
+                if (train.IsStuck)
+                {
+                    if (train.IsInStartLocation)
+                    {
+                        trainCollection.Remove(train);
+                        foreach (var atrain in trainCollection.RollingTrains())
+                        {
+                            atrain.ResetStuck();
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+
+        public static void Tick(TrainCollection trainCollection)
+        {
+            OrientAllTrains(trainCollection);
+            RemoveAllStoppedTrains(trainCollection);
+            MoveAllRunningTrains(trainCollection);
         }
     }
 

@@ -1,6 +1,7 @@
 using BlockSystemLib.Factories;
 using BlockSystemLib.Model;
 using BlockSystemLib.Model.Location;
+using BlockSystemLib.Model.Streckenplan;
 using BlockSystemLib.Model.Train;
 using CanvasWeb.Components;
 namespace CanvasWeb.Services;
@@ -39,70 +40,44 @@ public sealed class SimulationService : IDisposable
     {
         lock (gate)
         {
-            InsertFromShadow();
-            foreach (var train in trains.NewTrains().ToList()) train.FindRichtung();
-            foreach (var train in trains.ArrviedTrains().ToList())
-                if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP) trains.Remove(train);
-            foreach (var train in trains.RollingTrains().OrderByDescending(t => t.CanTMoveCounter))
-            {
-                train.Move();
-
-                if (train.IsStuck)
-                {
-                    if (train.CurrentBlockSegment.Train.StartLocation.BlockSegments.Contains(train.CurrentBlockSegment))
-                    {
-                        trains.Remove(train);
-                        foreach (var atrain in trains.RollingTrains())
-                        {
-                            atrain.ResetStuck();
-                        }
-                        break;
-                    }
-                }
-
-            }
+            SchattenBahnhof.InsertTrainFromSchattenBahnhof(shadow);
+            TrainCollection.Tick(trains);            
             Refresh();
         }
         Changed?.Invoke();
     }
     public void AddRb80()
     {
-        Add("RB80", Plan(true, ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof,
-            ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.OstBahnhof),  2);
+        var streckenplanStart = StreckenplanController.ErstelleStreckenplan(true,
+                                                            ExampleStreckenFactory.OstBahnhof,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.Gueterbahnhof,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.OstBahnhof
+                                                        );
+
+        SchattenBahnhof.ErzeugeZug(streckenplanStart, "Regio", shadow, trains);
     }
     public void AddFreight()
     {
-        Add("Güterzeug", Plan(false, ExampleStreckenFactory.WestBahnhof, ExampleStreckenFactory.Gueterbahnhof), 5);
+        var streckenplanStart = StreckenplanController.ErstelleStreckenplan(false,
+                                                             ExampleStreckenFactory.OstBahnhof,
+                                                             ExampleStreckenFactory.WestBahnhof,
+                                                             ExampleStreckenFactory.Gueterbahnhof
+                                                         );
+
+        SchattenBahnhof.ErzeugeZug(streckenplanStart, "Güterzeug", shadow, trains);
     }
     public void AddS07()
     {
-        Add("S 07", Plan(false, ExampleStreckenFactory.OstBahnhof),  1);
+        var streckenplanStart = StreckenplanController.ErstelleStreckenplan(false,
+                                                            ExampleStreckenFactory.WestBahnhof,
+                                                            ExampleStreckenFactory.OstBahnhof
+                                                        );
+
+        SchattenBahnhof.ErzeugeZug(streckenplanStart, "S-Bahn", shadow, trains);
     }
-    private void Add(string name, StreckenplanAbschnitt plan, int priority)
-    {
-        lock (gate)
-        {
-            trains.Add(shadow.CreateTrain(name, plan, priority));
-            InsertFromShadow();
-            Refresh();
-        }
-        Changed?.Invoke();
-    }
-    private static StreckenplanAbschnitt Plan(bool circular, params Haltestelle[] destinations)
-    {
-        var parts = destinations.Select(d => new StreckenplanAbschnitt { Ziel = d }).ToList();
-        for (var i = 0; i < parts.Count - 1; i++) parts[i].NächsterAbschnitt = parts[i + 1];
-        if (circular) parts[^1].NächsterAbschnitt = parts[0];
-        return parts[0];
-    }
-    private void InsertFromShadow()
-    {
-        foreach (var train in shadow.Trains().ToList())
-        {
-            var next = train.StartLocation?.BlockSegments.FirstOrDefault(s => s.IstFrei);
-            if (next != null) shadow.ExitSchattenBahnhof(train, next);
-        }
-    }
+    
     private void Refresh() => Tiles = TrackLayout.Create(ExampleStreckenFactory.WestBahnhof.BlockSegments);
     public void Dispose() => timer.Dispose();
 }

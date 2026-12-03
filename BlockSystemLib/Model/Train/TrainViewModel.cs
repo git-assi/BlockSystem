@@ -1,5 +1,7 @@
 ﻿using BlockSystemLib.Model.Block;
 using BlockSystemLib.Model.Location;
+using BlockSystemLib.Model.Streckenplan;
+using System.Security.Cryptography.X509Certificates;
 
 namespace BlockSystemLib.Model.Train
 {
@@ -37,11 +39,7 @@ namespace BlockSystemLib.Model.Train
         public bool HasStopped => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.STOP;
         public bool IsNew => _train.Richtung.RichtungTyp == BewegungsRichtungTyp.UNBEKANNT;
 
-        public void AddZwischenStop(StreckenplanAbschnitt neueHaltestelle)
-        {
-            neueHaltestelle.NächsterAbschnitt = _train.Streckenplan.NächsterAbschnitt;
-            _train.Streckenplan.NächsterAbschnitt = neueHaltestelle;
-        }
+        
 
         public int SetDestinationReached()
         {
@@ -110,6 +108,15 @@ namespace BlockSystemLib.Model.Train
             get
             {
                 return CanTMoveCounter > 3;
+            }
+        }
+
+        public bool IsInStartLocation
+        {
+            get
+            {
+                if (_train.StartLocation == null) return false;
+                return _train.StartLocation.BlockSegments.Contains(CurrentBlockSegment);
             }
         }
 
