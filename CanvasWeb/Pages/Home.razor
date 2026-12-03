@@ -2,13 +2,13 @@
 @implements IDisposable
 @inject SimulationService Simulation
 <PageTitle>BlockSystem Gleisbild</PageTitle>
-<header><h1>BlockSystem <small>Web-Gleisbild</small></h1></header>
+<header><h1>BlockSystem <small>Web-Gleisbild v2</small></h1></header>
 <nav class="toolbar">
     <button @onclick="Simulation.Toggle">@(Simulation.IsRunning ? "Pause" : "Tick (Start)")</button>
     <button @onclick="Simulation.Step">Einzelschritt</button>
-    <button @onclick="Simulation.AddRb80">add RB80</button>
+    <button @onclick="Simulation.AddRb80">add Regio</button>
     <button @onclick="Simulation.AddFreight">add Güterzeug</button>
-    <button @onclick="Simulation.AddS07">Add S 07</button>
+    <button @onclick="Simulation.AddS07">Add S-Bahn</button>
     <span class="status">@(Simulation.IsRunning ? "● Simulation läuft (500 ms)" : "○ Pausiert")</span>
 </nav>
 <div class="viewport">
