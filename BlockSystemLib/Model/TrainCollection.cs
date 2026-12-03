@@ -7,6 +7,7 @@ namespace BlockSystemLib.Model
 {
     public class TrainCollection
     {
+        public int TrainCount { get; private set; } = 0;
         private List<Train.TrainViewModel> _allTrains = new();
 
         // Event deklarieren
@@ -15,7 +16,8 @@ namespace BlockSystemLib.Model
 
         public void Add(Train.TrainViewModel train)
         {
-            _allTrains.Add(train);
+            TrainCount++;
+            _allTrains.Add(train);            
             OnTrainAdded(train);
         }
 

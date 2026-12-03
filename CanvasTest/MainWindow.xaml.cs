@@ -2,10 +2,7 @@
 using BlockSystemLib.Model;
 using BlockSystemLib.Model.Block;
 using BlockSystemLib.Model.Location;
-using BlockSystemLib.Model.Train;
-using CanvasTest.Controls;
 using CanvasTest.Model;
-using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -84,7 +81,7 @@ namespace CanvasTest
 
                 foreach (var train in _trainCollection.ArrviedTrains())
                 {
-                    Debug.WriteLine($"Angekommen{train.Name}");
+                    WriteLine($"Angekommen{train.Name}");
                     if (train.SetDestinationReached() == BewegungsRichtungTyp.STOP)
                     {
                         _trainCollection.Remove(train);
@@ -100,6 +97,7 @@ namespace CanvasTest
                     {                        
                         if (train.CurrentBlockSegment.Train.StartLocation.BlockSegments.Contains(train.CurrentBlockSegment))
                         {
+                            WriteLine($"{train.Name} ausgefallen");
                             _trainCollection.Remove(train);
                             foreach (var atrain in _trainCollection.RollingTrains())
                             {
@@ -118,6 +116,11 @@ namespace CanvasTest
 
         }
 
+        private void WriteLine(string v)
+        {
+            txtStatus.Text = v + Environment.NewLine + txtStatus.Text;
+        }
+
         private void InsertTrainFromSchattenBahnhof()
         {
             foreach (var train in _schattenBahnhof.Trains())
@@ -125,10 +128,11 @@ namespace CanvasTest
                 if (train.StartLocation.BlockSegments.Any(s => s.IstFrei))
                 {
                     _schattenBahnhof.ExitSchattenBahnhof(train, train.StartLocation.BlockSegments.First(s => s.IstFrei));
+                    WriteLine($"{train.Name} verläßt SB");
                 }
                 else
                 {
-                    Debug.WriteLine($"{train.Name} {train.Prio} verbleibt im SB");
+                    WriteLine($"{train.Name} verbleibt im SB");
                 }
             }
         }
@@ -157,16 +161,23 @@ namespace CanvasTest
         private void NetzButton_Click(object sender, RoutedEventArgs e)
         {
             var streckenplanStart = ErstelleStreckenplan(true,
+                                                            ExampleStreckenFactory.OstBahnhof,
                                                             ExampleStreckenFactory.WestBahnhof,
                                                             ExampleStreckenFactory.Gueterbahnhof,
                                                             ExampleStreckenFactory.WestBahnhof,
                                                             ExampleStreckenFactory.OstBahnhof
-                                                        );
+                                                        );          
 
-            var train = _schattenBahnhof.CreateTrain("RB80", streckenplanStart, ExampleStreckenFactory.OstBahnhof, 2);
-            _trainCollection.Add(train);
-            InsertTrainFromSchattenBahnhof();
-            Refresh();
+            ErzeugeZug(streckenplanStart, "Regio");
+        }
+
+        private void ErzeugeZug(StreckenplanAbschnitt streckenplan, string name)
+        {
+            int prio = Random.Shared.Next(1, 101);
+            string zugName = $"{name} {_trainCollection.TrainCount} {prio}";
+            var train = _schattenBahnhof.CreateTrain(zugName, streckenplan, prio);
+            WriteLine($"Added {name} Startlocation: {streckenplan.Ziel.Name} to Schattenbahnhof {train.CurrentBlockSegment.Name}");
+            _trainCollection.Add(train);         
         }
 
         private void TickButton_Click(object sender, RoutedEventArgs e)
@@ -178,26 +189,22 @@ namespace CanvasTest
                                                         );*/
 
             var streckenplanStart = ErstelleStreckenplan(false,
+                                                            ExampleStreckenFactory.WestBahnhof,
                                                             ExampleStreckenFactory.OstBahnhof
                                                         );
 
-            var train = _schattenBahnhof.CreateTrain("S 07", streckenplanStart, ExampleStreckenFactory.WestBahnhof, 1);
-            _trainCollection.Add(train);
-            InsertTrainFromSchattenBahnhof();
-            Refresh();
+            ErzeugeZug(streckenplanStart, "S-Bahn");
         }
 
         private void NetzGüt_Click(object sender, RoutedEventArgs e)
         {
             var streckenplanStart = ErstelleStreckenplan(false,
+                                                            ExampleStreckenFactory.OstBahnhof,
                                                             ExampleStreckenFactory.WestBahnhof,
                                                             ExampleStreckenFactory.Gueterbahnhof
                                                         );
 
-            var train = _schattenBahnhof.CreateTrain("Güterzeug", streckenplanStart, ExampleStreckenFactory.OstBahnhof, 5);
-            _trainCollection.Add(train);
-            InsertTrainFromSchattenBahnhof();
-            Refresh();
+            ErzeugeZug(streckenplanStart, "Güterzeug");           
         }
     }
 }

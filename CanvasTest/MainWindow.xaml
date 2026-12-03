@@ -14,10 +14,11 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="100"/>
         </Grid.RowDefinitions>
 
         <!-- Bedienleiste -->
-        <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+        <StackPanel Grid.Row="0"
                 Orientation="Horizontal"
                 Margin="10">
 
@@ -44,12 +45,15 @@
 
         </StackPanel>
 
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="10">
+            <TextBlock Name="txtStatus"/>
+        </StackPanel>
 
         <!-- Gleisplan -->
-        <Canvas x:Name="TrackCanvas"
-            Grid.Row="1"
-            Background="#303030"/>
+        <Canvas Grid.Row="1" x:Name="TrackCanvas" Background="#303030"/>
 
     </Grid>
 
 </Window>
+    
+    

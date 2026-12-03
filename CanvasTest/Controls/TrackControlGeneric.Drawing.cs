@@ -201,6 +201,7 @@ namespace CanvasTest.Controls
             // Zugname
             if (!string.IsNullOrWhiteSpace(ZugName))
             {
+              
                 var name = new TextBlock
                 {
                     Text = ZugName,
@@ -208,8 +209,7 @@ namespace CanvasTest.Controls
                     FontWeight = FontWeights.Bold,
                     Foreground = Brushes.Black,
                     Background = Brushes.Gray,
-                    TextAlignment = TextAlignment.Center,
-                    Width = 50
+                    TextAlignment = TextAlignment.Center,                    
                 };
 
                 Canvas.SetLeft(name, 25);
