@@ -107,7 +107,7 @@ namespace BlockSystemLib.Model.Train
         {
             get
             {
-                return CanTMoveCounter > 3;
+                return CanTMoveCounter > 10;
             }
         }
 
