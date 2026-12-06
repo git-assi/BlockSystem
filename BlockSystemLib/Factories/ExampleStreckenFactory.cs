@@ -25,7 +25,7 @@ namespace BlockSystemLib.Factories
             //VerbindeHaltestellen(WestBahnhof, Haltestelle3, 4);
             //VerbindeHaltestellen(Haltestelle3, OstBahnhof , 4);
 
-            VerbindeHaltestellen(WestBahnhof, OstBahnhof, 11);
+            //VerbindeHaltestellen(WestBahnhof, OstBahnhof, 11);
             VerbindeHaltestellen(WestBahnhof, Haltestelle1, 1);
             //VerbindeHaltestellen(WestBahnhof, OstBahnhof, 11);
             
