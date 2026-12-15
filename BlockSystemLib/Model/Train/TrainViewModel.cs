@@ -106,9 +106,8 @@ namespace BlockSystemLib.Model.Train
         public bool IsStuck
         {
             get
-            {
-                return false;
-                //return CanTMoveCounter > 10;
+            {                
+                return CanTMoveCounter > 10;
             }
         }
 
